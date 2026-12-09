@@ -145,21 +145,30 @@
             return;
           }
 
+          if (typeof tlsMyanmarConverters === "undefined") {
+            showStatus("Converter not loaded.");
+            return;
+          }
+
           if (from === "Unicode") {
             var converter = tlsMyanmarConverters[to.toLowerCase()];
+            if (!converter) { showStatus("Converter not found."); return; }
             targetText.value = converter.convertFromUnicode(text);
           } else if (to === "Unicode") {
             var converterFrom = tlsMyanmarConverters[from.toLowerCase()];
+            if (!converterFrom) { showStatus("Converter not found."); return; }
             targetText.value = converterFrom.convertToUnicode(text);
           } else {
             var converterFrom2 = tlsMyanmarConverters[from.toLowerCase()];
             var converterTo = tlsMyanmarConverters[to.toLowerCase()];
+            if (!converterFrom2 || !converterTo) { showStatus("Converter not found."); return; }
             var unicodeText = converterFrom2.convertToUnicode(text);
             targetText.value = converterTo.convertFromUnicode(unicodeText);
           }
         } catch (e) {
           targetText.value = "";
           showStatus("Conversion error.");
+          if (typeof console !== "undefined" && console.error) console.error(e);
         }
       }
 

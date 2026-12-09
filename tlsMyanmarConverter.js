@@ -21,6 +21,11 @@ function TlsMyanmarConverter(data)
     {
         this.debug = new Object();
         this.debug.print = function(text) {};
+        this.debug.dbgMsg = function(level, text) {};
+        this.debug.DEBUG = 0;
+        this.debug.INFO = 1;
+        this.debug.WARN = 2;
+        this.debug.TIMING = 3;
     }
     this.data = data;
     this.useZwsp = false;
@@ -901,7 +906,7 @@ TlsMyanmarUtn11.prototype.findSyllables = function(inputText)
 */
 function tlsConvert(sourceId, sourceEncoding, targetId, targetEncoding)
 {
-    var debug = new TlsDebug();
+    var debug = (typeof TlsDebug != "undefined") ? new TlsDebug() : {print:function(){},dbgMsg:function(){},DEBUG:0,INFO:1,WARN:2,TIMING:3};
     var sourceElement = document.getElementById(sourceId);
     var targetElement = document.getElementById(targetId);
     sourceEncoding = sourceEncoding.toLowerCase();
