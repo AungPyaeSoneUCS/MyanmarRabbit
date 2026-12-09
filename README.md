@@ -1,72 +1,52 @@
 # Rabbit
 
-![Logo](./rabbit_100.png)
-
 **Another Zawgyi <=> Unicode Converter**
 
-## Info
+## About
 
-Zawgyi to Unicode has been written in [2011](https://github.com/saturngod/ZG2Uni_JS/commits/master). Now, unicode to zawgyi has been finished.
+Rabbit converts Myanmar text between Zawgyi and Unicode.
 
-### Why another converter ?
+- Zawgyi to Unicode was written in [2011](https://github.com/saturngod/ZG2Uni_JS/commits/master).
+- Unicode to Zawgyi was added later.
+- This repository is maintained by [AungPyaeSoneUCS](https://github.com/AungPyaeSoneUCS).
 
-When I was writting [ZG2uni](https://github.com/saturngod/ZG2Uni_JS/) , [Parabaik](https://github.com/ngwestar/parabaik) was not opensource. At that time, I need to use for [MYSTERY ZILLION](http://www.mysteryzillion.org) for converting the whole database to Unicode. So, I wrote ZG2Uni (of course , it has some bugs and some rule missing). 
+> Conversion is rule-based. It may not be 100% correct for every case.
 
-For Unicode to zawgyi , ~~Parabaik is the GPL license and cannot use in iOS app and Android App~~ Parabaik is the LGPL license. So, decided to write new one with **WTFPL license**.
+## Demo
 
-> I cannot promise , it's correct 100% after converting.
+- [Web Demo (this repo)](https://aungpyaesoneucs.github.io/MyanmarRabbit/)
 
-> If you are not using in app or program and just for converting the text , please use [Parabaik](https://github.com/ngwestar/parabaik)
+## Project Structure
 
-### Demo
+- `index.html`, `style.css`, `rabbit.js` - static web converter
+- `source/rule/` - conversion rules (JSON)
+- `source/lang/` - language templates
+- `source/output/` - generated converter outputs
 
-- [Web](http://saturngod.github.io/Rabbit/)
-- [Android](https://play.google.com/store/apps/details?id=com.comquas.rabbitzawgyiunicodeconverter)
+## Build (language outputs)
 
+All rules are under `source/rule/`.
 
-## Build
+To build generated outputs:
 
-All the rule are under `source/rule` folder
-
-All the langue template and compile script are under `source/lang` folder
-
-To Build 
-
-```
+```bash
 cd source
 node build.js
 ```
 
-You can get build result under the `output` folder.
+Build results are generated under `source/output/`.
 
-## Examples
+## Usage (JavaScript)
 
-### C++
-
-```cpp
-#include "Rabbit.h"
-#include <iostream>
-
-int main() {
-    std::string uni = "မင်္ဂလာပါ";
-    std::string zg = rabbit::uni2zg(uni);
-    std::cout << zg << std::endl;
-    return 0;
-}
+```js
+Rabbit.uni2zg("မင်္ဂလာပါ");
+Rabbit.zg2uni("မဂၤလာပါ");
 ```
 
-## Changelog
+## Supported / Generated Languages
 
-### 10/08/2026
-- add C++
+The source generator includes templates/outputs for languages such as JavaScript, TypeScript, PHP, Python, Ruby, Java, Kotlin, Swift, Go, C#, C++, Objective-C, Dart, and Elixir (see `source/output/` and `other-lang/`).
 
-### 19/05/2020
-- support typescript
+## License
 
-### 11/08/2019
-- add go lang
-
-### 3/10/2018
-
-- add kotlin and using hash map instead of json. Thanks @vincent-paing
-- remove swift 1 and 2 in compile list. No more support.
+WTFPL (as noted by the original project).

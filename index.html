@@ -1,122 +1,194 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-	<title>Zawgyi to Unicode</title>
-	<meta charset="utf-8"/>
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<script src="rabbit.js"></script>
-	<link rel="stylesheet" href="style.css"/>
-    <link rel="stylesheet" href='http://mmwebfonts.comquas.com/fonts/?font=notosan' />
-    <link rel="stylesheet" href='http://mmwebfonts.comquas.com/fonts/?font=zawgyi' />
-    <script type="text/javascript">
-      function clearText() {
-        document.getElementById("unicode").value = "";
-        document.getElementById("zawgyi").value = ""
-      }
-
-  </script>
+  <title>Rabbit — Myanmar Zawgyi Unicode Converter</title>
+  <meta name="description" content="Rabbit converts Myanmar text between Zawgyi and Unicode in real time.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://mmwebfonts.comquas.com/fonts/?font=notosan" />
+  <link rel="stylesheet" href="https://mmwebfonts.comquas.com/fonts/?font=zawgyi" />
+  <link rel="stylesheet" href="style.css">
+  <script src="rabbit.js"></script>
 </head>
 <body>
-<div id="container">
-	<header>
-		<img src="rabbit_100.png">
-		<h2>Rabbit</h2>
-	</header>
-  <br/>
-  
-    <div id="textContainer">
+  <div class="page">
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">&gt;_</span>
+          <span class="brand-name">Rabbit</span>
+        </div>
+        <nav class="site-nav" aria-label="Primary">
+          <a class="nav-link" href="https://github.com/AungPyaeSoneUCS/MyanmarRabbit" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </nav>
+      </div>
+    </header>
 
-        <section id="Unicode">
-            <h3>Unicode</h3>
-            <textarea id="unicode" onfocus="handleOnFocus(this)" onblur="handleOnBlur()">သီဟိုဠ်မှ ဉာဏ်ကြီးရှင်သည် အာယုဝဍ္ဎနဆေးညွှန်းစာကို ဇလွန်ဈေးဘေး ဗာဒံပင်ထက် အဓိဋ္ဌာန်လျက် ဂဃနဏဖတ်ခဲ့သည်။</textarea>
-        </section>
-        
-        <section id="Zawgyi">
-            <h3>Zawgyi</h3>
-            <textarea id="zawgyi" onfocus="handleOnFocus(this)" onblur="handleOnBlur()">သီဟိုဠ္မွ ဉာဏ္ႀကီးရွင္သည္ အာယုဝၯနေဆးၫႊန္းစာကို ဇလြန္ေဈးေဘး ဗာဒံပင္ထက္ အဓိ႒ာန္လ်က္ ဂဃနဏဖတ္ခဲ့သည္။</textarea>
-        </section>
-    </div>
-    <div id="textContainer">
-    <section id="buttons">
-        <input type="button" value="Clear Text" onclick="clearText()">
-        <input type="button" value="Copy Zawgyi" onclick="copyZawgyi()">
-        <input type="button" value="Copy Unicode" onclick="copyUnicode()">
-    </section>
+    <main>
+      <section class="hero container">
+        <p class="eyebrow">Myanmar text tool</p>
+        <h1 class="hero-title">Zawgyi <span class="accent">&lt;-&gt;</span> Unicode</h1>
+        <p class="hero-lead">Convert Myanmar text between Zawgyi and Unicode instantly. Type in either panel and the other updates in real time.</p>
+      </section>
+
+      <section class="converter container" aria-label="Converter">
+        <div class="converter-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <label class="panel-label" for="unicode">Unicode</label>
+              <span class="panel-meta">Input / Output</span>
+            </div>
+            <textarea id="unicode" class="text-input" spellcheck="false" placeholder="Type or paste Unicode text here...">သီဟိုဠ်မှ ဉာဏ်ကြီးရှင်သည် အာယုဝဍ္ဎနဆေးညွှန်းစာကို ဇလွန်ဈေးဘေး ဗာဒံပင်ထက် အဓိဋ္ဌာန်လျက် ဂဃနဏဖတ်ခဲ့သည်။</textarea>
+            <div class="panel-actions">
+              <button type="button" class="btn btn-secondary" id="copy-unicode">Copy Unicode</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <label class="panel-label" for="zawgyi">Zawgyi</label>
+              <span class="panel-meta">Input / Output</span>
+            </div>
+            <textarea id="zawgyi" class="text-input" spellcheck="false" placeholder="Type or paste Zawgyi text here...">သီဟိုဠ္မွ ဉာဏ္ႀကီးရွင္သည္ အာယုဝၯနေဆးၫႊန္းစာကို ဇလြန္ေဈးေဘး ဗာဒံပင္ထက္ အဓိ႒ာန္လ်က္ ဂဃနဏဖတ္ခဲ့သည္။</textarea>
+            <div class="panel-actions">
+              <button type="button" class="btn btn-secondary" id="copy-zawgyi">Copy Zawgyi</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <button type="button" class="btn btn-primary" id="clear-text">Clear text</button>
+          <p class="status" id="status" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section class="info container" aria-label="About">
+        <div class="info-grid">
+          <div class="info-block">
+            <p class="eyebrow">About</p>
+            <h2 class="section-title">Built for accurate Myanmar text conversion</h2>
+          </div>
+          <div class="info-block">
+            <p class="body-text">Rabbit converts between Zawgyi and Unicode using rule-based mappings. It runs entirely in your browser, so your text stays on your device.</p>
+            <p class="body-text muted">Source and issues: <a class="inline-link" href="https://github.com/AungPyaeSoneUCS/MyanmarRabbit" target="_blank" rel="noopener noreferrer">github.com/AungPyaeSoneUCS/MyanmarRabbit</a></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="footer-text">Rabbit Converter</p>
+        <p class="footer-text muted">Maintained by <a class="inline-link" href="https://github.com/AungPyaeSoneUCS" target="_blank" rel="noopener noreferrer">AungPyaeSoneUCS</a></p>
+      </div>
+    </footer>
   </div>
-	<footer>
-		Found a bug ? Please , open <a href="https://github.com/Rabbit-Converter/Rabbit/issues/new">new issue</a>.
-	</footer>
-</div>
 
-<script>
+  <script>
+    (function () {
+      var unicode = document.getElementById("unicode");
+      var zawgyi = document.getElementById("zawgyi");
+      var status = document.getElementById("status");
+      var textFieldInFocus = null;
+      var statusTimer = null;
 
+      function showStatus(message) {
+        status.textContent = message;
+        window.clearTimeout(statusTimer);
+        statusTimer = window.setTimeout(function () {
+          status.textContent = "";
+        }, 1800);
+      }
 
-var textFieldInFocus;
-function handleOnFocus(form_element)
-{
-   textFieldInFocus = form_element;
-}
-function handleOnBlur()
-{
-   textFieldInFocus = null;
-}
+      function handleFocus(field) {
+        textFieldInFocus = field;
+      }
 
-var unicode = document.getElementById("unicode");
-var zawgyi = document.getElementById("zawgyi");
+      function handleBlur() {
+        textFieldInFocus = null;
+      }
 
-onchangeHandler(unicode,zawgyi,"uni2zg");
-onchangeHandler(zawgyi,unicode,"zg2uni");
-
-function converter(textField,tochangeField,toconv) {
-    if(tochangeField != textFieldInFocus) {
-        if(toconv == "uni2zg") {
-              tochangeField.value = Rabbit.uni2zg(textField.value);
+      function converter(source, target, direction) {
+        if (target === textFieldInFocus) {
+          return;
         }
-        else {
-             tochangeField.value = Rabbit.zg2uni(textField.value);
+        if (direction === "uni2zg") {
+          target.value = Rabbit.uni2zg(source.value);
+        } else {
+          target.value = Rabbit.zg2uni(source.value);
         }
-    }
-}
+      }
 
-function onchangeHandler(textField,tochangeField,toconv) {
-    
-    if (textField.addEventListener) {
-      textField.addEventListener('input', function() {
-          converter(textField,tochangeField,toconv);
-      }, false);
-    } else if (textField.attachEvent) {
-      textField.attachEvent('onpropertychange', function() {
-        // IE
-          converter(textField,tochangeField,toconv);
+      function bindConverter(source, target, direction) {
+        var handler = function () {
+          converter(source, target, direction);
+        };
+        if (source.addEventListener) {
+          source.addEventListener("input", handler, false);
+          source.addEventListener("focus", function () { handleFocus(source); }, false);
+          source.addEventListener("blur", handleBlur, false);
+        } else if (source.attachEvent) {
+          source.attachEvent("onpropertychange", handler);
+          source.attachEvent("onfocus", function () { handleFocus(source); });
+          source.attachEvent("onblur", handleBlur);
+        }
+      }
+
+      function copyText(value, label) {
+        if (!value) {
+          showStatus("Nothing to copy.");
+          return;
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(value).then(function () {
+            showStatus(label + " copied.");
+          }, function () {
+            fallbackCopy(value, label);
+          });
+          return;
+        }
+        fallbackCopy(value, label);
+      }
+
+      function fallbackCopy(value, label) {
+        var temp = document.createElement("textarea");
+        temp.value = value;
+        temp.setAttribute("readonly", "");
+        temp.style.position = "absolute";
+        temp.style.left = "-9999px";
+        document.body.appendChild(temp);
+        temp.select();
+        temp.setSelectionRange(0, value.length);
+        try {
+          document.execCommand("copy");
+          showStatus(label + " copied.");
+        } catch (e) {
+          showStatus("Copy failed.");
+        }
+        document.body.removeChild(temp);
+      }
+
+      bindConverter(unicode, zawgyi, "uni2zg");
+      bindConverter(zawgyi, unicode, "zg2uni");
+
+      document.getElementById("clear-text").addEventListener("click", function () {
+        unicode.value = "";
+        zawgyi.value = "";
+        showStatus("Cleared.");
+        unicode.focus();
       });
-    }
-    
-}
 
-function copyZawgyi() {
-  /* Get the text field */
-  var copyText = document.getElementById("zawgyi");
+      document.getElementById("copy-zawgyi").addEventListener("click", function () {
+        copyText(zawgyi.value, "Zawgyi");
+      });
 
-  /* Select the text field */
-  copyText.select(); 
-  copyText.setSelectionRange(0, 99999); /*For mobile devices*/
-
-  /* Copy the text inside the text field */
-  document.execCommand("copy");
-}
-
-function copyUnicode() {
-  /* Get the text field */
-  var copyText = document.getElementById("unicode");
-
-  /* Select the text field */
-  copyText.select(); 
-  copyText.setSelectionRange(0, 99999); /*For mobile devices*/
-
-  /* Copy the text inside the text field */
-  document.execCommand("copy");
-}
-
-
-</script>
+      document.getElementById("copy-unicode").addEventListener("click", function () {
+        copyText(unicode.value, "Unicode");
+      });
+    })();
+  </script>
 </body>
 </html>
