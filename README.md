@@ -1,14 +1,18 @@
 # Rabbit
 
-**Another Zawgyi <=> Unicode Converter**
+**Myanmar Font Converter**
 
 ## About
 
-Rabbit converts Myanmar text between Zawgyi and Unicode.
+Rabbit converts Myanmar text between common Myanmar encodings.
 
-- Zawgyi to Unicode was written in [2011](https://github.com/saturngod/ZG2Uni_JS/commits/master).
-- Unicode to Zawgyi was added later.
-- This repository is maintained by [AungPyaeSoneUCS](https://github.com/AungPyaeSoneUCS).
+Supported encodings in the web UI:
+- Unicode
+- Zawgyi-One
+- WinInnwa
+- Wwin_Burmese1 (Yamin)
+
+This repository is maintained by [AungPyaeSoneUCS](https://github.com/AungPyaeSoneUCS).
 
 > Conversion is rule-based. It may not be 100% correct for every case.
 
@@ -47,6 +51,11 @@ Rabbit.zg2uni("မဂၤလာပါ");
 
 The source generator includes templates/outputs for languages such as JavaScript, TypeScript, PHP, Python, Ruby, Java, Kotlin, Swift, Go, C#, C++, Objective-C, Dart, and Elixir (see `source/output/` and `other-lang/`).
 
+## Credits
+
+- Original Rabbit converter by Sat Paing (saturngod) / Rabbit-Converter.
+- WinInnwa / Wwin_Burmese1 conversion support uses ThanLwinSoft Myanmar converter scripts (`tlsMyanmarConverter.js`, `tlsMyanmarConverterData.js`) from [thanlwinsoft.github.com](https://github.com/thanlwinsoft/thanlwinsoft.github.com).
+
 ## License
 
-WTFPL (as noted by the original project).
+WTFPL (as noted by the original project). Third-party converter scripts retain their original license.

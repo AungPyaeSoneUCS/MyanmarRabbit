@@ -3,14 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rabbit — Myanmar Zawgyi Unicode Converter</title>
-  <meta name="description" content="Rabbit converts Myanmar text between Zawgyi and Unicode in real time.">
+  <title>Rabbit — Myanmar Font Converter</title>
+  <meta name="description" content="Convert Myanmar text between Unicode, Zawgyi-One, WinInnwa, and Wwin_Burmese1.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://mmwebfonts.comquas.com/fonts/?font=notosan" />
   <link rel="stylesheet" href="https://mmwebfonts.comquas.com/fonts/?font=zawgyi" />
   <link rel="stylesheet" href="style.css">
+  <script src="tlsMyanmarConverter.js"></script>
+  <script src="tlsMyanmarConverterData.js"></script>
   <script src="rabbit.js"></script>
 </head>
 <body>
@@ -32,29 +34,41 @@
         <div class="converter-grid">
           <div class="panel">
             <div class="panel-head">
-              <label class="panel-label" for="unicode">Unicode</label>
-              <span class="panel-meta">Input / Output</span>
+              <label class="panel-label" for="sourceText">Source</label>
+              <select id="sourceEncoding" class="encoding-select" aria-label="Source encoding">
+                <option value="Unicode" selected>Unicode</option>
+                <option value="Zawgyi-One">Zawgyi-One</option>
+                <option value="WinInnwa">WinInnwa</option>
+                <option value="Wwin_Burmese1">Wwin_Burmese1 (Yamin)</option>
+              </select>
             </div>
-            <textarea id="unicode" class="text-input" spellcheck="false" placeholder="Type or paste Unicode text here...">သီဟိုဠ်မှ ဉာဏ်ကြီးရှင်သည် အာယုဝဍ္ဎနဆေးညွှန်းစာကို ဇလွန်ဈေးဘေး ဗာဒံပင်ထက် အဓိဋ္ဌာန်လျက် ဂဃနဏဖတ်ခဲ့သည်။</textarea>
+            <textarea id="sourceText" class="text-input" spellcheck="false" placeholder="Type or paste source text here...">သီဟိုဠ်မှ ဉာဏ်ကြီးရှင်သည် အာယုဝဍ္ဎနဆေးညွှန်းစာကို ဇလွန်ဈေးဘေး ဗာဒံပင်ထက် အဓိဋ္ဌာန်လျက် ဂဃနဏဖတ်ခဲ့သည်။</textarea>
             <div class="panel-actions">
-              <button type="button" class="btn btn-secondary" id="copy-unicode">Copy Unicode</button>
+              <button type="button" class="btn btn-secondary" id="copy-source">Copy source</button>
             </div>
           </div>
 
           <div class="panel">
             <div class="panel-head">
-              <label class="panel-label" for="zawgyi">Zawgyi</label>
-              <span class="panel-meta">Input / Output</span>
+              <label class="panel-label" for="targetText">Target</label>
+              <select id="targetEncoding" class="encoding-select" aria-label="Target encoding">
+                <option value="Unicode">Unicode</option>
+                <option value="Zawgyi-One" selected>Zawgyi-One</option>
+                <option value="WinInnwa">WinInnwa</option>
+                <option value="Wwin_Burmese1">Wwin_Burmese1 (Yamin)</option>
+              </select>
             </div>
-            <textarea id="zawgyi" class="text-input" spellcheck="false" placeholder="Type or paste Zawgyi text here...">သီဟိုဠ္မွ ဉာဏ္ႀကီးရွင္သည္ အာယုဝၯနေဆးၫႊန္းစာကို ဇလြန္ေဈးေဘး ဗာဒံပင္ထက္ အဓိ႒ာန္လ်က္ ဂဃနဏဖတ္ခဲ့သည္။</textarea>
+            <textarea id="targetText" class="text-input" spellcheck="false" placeholder="Converted text will appear here...">သီဟိုဠ္မွ ဉာဏ္ႀကီးရွင္သည္ အာယုဝၯနေဆးၫႊန္းစာကို ဇလြန္ေဈးေဘး ဗာဒံပင္ထက္ အဓိ႒ာန္လ်က္ ဂဃနဏဖတ္ခဲ့သည္။</textarea>
             <div class="panel-actions">
-              <button type="button" class="btn btn-secondary" id="copy-zawgyi">Copy Zawgyi</button>
+              <button type="button" class="btn btn-secondary" id="copy-target">Copy target</button>
             </div>
           </div>
         </div>
 
         <div class="toolbar">
-          <button type="button" class="btn btn-primary" id="clear-text">Clear text</button>
+          <button type="button" class="btn btn-primary" id="convert-btn">Convert</button>
+          <button type="button" class="btn btn-secondary" id="swap-btn">Swap</button>
+          <button type="button" class="btn btn-secondary" id="clear-text">Clear</button>
           <p class="status" id="status" role="status" aria-live="polite"></p>
         </div>
       </section>
@@ -63,11 +77,11 @@
         <div class="info-grid">
           <div class="info-block">
             <p class="eyebrow">About</p>
-            <h2 class="section-title">Built for accurate Myanmar text conversion</h2>
+            <h2 class="section-title">Myanmar font conversion in your browser</h2>
           </div>
           <div class="info-block">
-            <p class="body-text">Rabbit converts between Zawgyi and Unicode using rule-based mappings. It runs entirely in your browser, so your text stays on your device.</p>
-            <p class="body-text muted">Source and issues: <a class="inline-link" href="https://github.com/AungPyaeSoneUCS/MyanmarRabbit" target="_blank" rel="noopener noreferrer">github.com/AungPyaeSoneUCS/MyanmarRabbit</a></p>
+            <p class="body-text">Convert between Unicode, Zawgyi-One, WinInnwa, and Wwin_Burmese1 (Yamin). Conversion runs locally in your browser.</p>
+            <p class="body-text muted">Source: <a class="inline-link" href="https://github.com/AungPyaeSoneUCS/MyanmarRabbit" target="_blank" rel="noopener noreferrer">github.com/AungPyaeSoneUCS/MyanmarRabbit</a></p>
           </div>
         </div>
       </section>
@@ -83,10 +97,11 @@
 
   <script>
     (function () {
-      var unicode = document.getElementById("unicode");
-      var zawgyi = document.getElementById("zawgyi");
+      var sourceText = document.getElementById("sourceText");
+      var targetText = document.getElementById("targetText");
+      var sourceEncoding = document.getElementById("sourceEncoding");
+      var targetEncoding = document.getElementById("targetEncoding");
       var status = document.getElementById("status");
-      var textFieldInFocus = null;
       var statusTimer = null;
 
       function showStatus(message) {
@@ -97,37 +112,54 @@
         }, 1800);
       }
 
-      function handleFocus(field) {
-        textFieldInFocus = field;
+      function getFontFamily(encoding) {
+        if (encoding === "Unicode") return '"Pyidaungsu","Noto Sans Myanmar","Myanmar Text","Padauk","ThanLwin",sans-serif';
+        if (encoding === "Zawgyi-One") return '"Zawgyi-One","Zawgyi1","Noto Sans Myanmar","sans-serif"';
+        if (encoding === "WinInnwa") return '"WinInnwa","Win Innwa","Padauk","sans-serif"';
+        if (encoding === "Wwin_Burmese1") return '"Wwin_Burmese1","Wwin_Burmese1","Padauk","sans-serif"';
+        return "sans-serif";
       }
 
-      function handleBlur() {
-        textFieldInFocus = null;
+      function applyFonts() {
+        sourceText.style.fontFamily = getFontFamily(sourceEncoding.value);
+        targetText.style.fontFamily = getFontFamily(targetEncoding.value);
       }
 
-      function converter(source, target, direction) {
-        if (target === textFieldInFocus) {
+      function convert() {
+        var from = sourceEncoding.value;
+        var to = targetEncoding.value;
+        var text = sourceText.value;
+
+        if (from === to) {
+          targetText.value = text;
           return;
         }
-        if (direction === "uni2zg") {
-          target.value = Rabbit.uni2zg(source.value);
-        } else {
-          target.value = Rabbit.zg2uni(source.value);
-        }
-      }
 
-      function bindConverter(source, target, direction) {
-        var handler = function () {
-          converter(source, target, direction);
-        };
-        if (source.addEventListener) {
-          source.addEventListener("input", handler, false);
-          source.addEventListener("focus", function () { handleFocus(source); }, false);
-          source.addEventListener("blur", handleBlur, false);
-        } else if (source.attachEvent) {
-          source.attachEvent("onpropertychange", handler);
-          source.attachEvent("onfocus", function () { handleFocus(source); });
-          source.attachEvent("onblur", handleBlur);
+        try {
+          if (from === "Unicode" && to === "Zawgyi-One" && typeof Rabbit !== "undefined") {
+            targetText.value = Rabbit.uni2zg(text);
+            return;
+          }
+          if (from === "Zawgyi-One" && to === "Unicode" && typeof Rabbit !== "undefined") {
+            targetText.value = Rabbit.zg2uni(text);
+            return;
+          }
+
+          if (from === "Unicode") {
+            var converter = tlsMyanmarConverters[to.toLowerCase()];
+            targetText.value = converter.convertFromUnicode(text);
+          } else if (to === "Unicode") {
+            var converterFrom = tlsMyanmarConverters[from.toLowerCase()];
+            targetText.value = converterFrom.convertToUnicode(text);
+          } else {
+            var converterFrom2 = tlsMyanmarConverters[from.toLowerCase()];
+            var converterTo = tlsMyanmarConverters[to.toLowerCase()];
+            var unicodeText = converterFrom2.convertToUnicode(text);
+            targetText.value = converterTo.convertFromUnicode(unicodeText);
+          }
+        } catch (e) {
+          targetText.value = "";
+          showStatus("Conversion error.");
         }
       }
 
@@ -165,23 +197,48 @@
         document.body.removeChild(temp);
       }
 
-      bindConverter(unicode, zawgyi, "uni2zg");
-      bindConverter(zawgyi, unicode, "zg2uni");
+      function scheduleConvert() {
+        convert();
+      }
+
+      sourceText.addEventListener("input", scheduleConvert);
+      sourceEncoding.addEventListener("change", function () { applyFonts(); convert(); });
+      targetEncoding.addEventListener("change", function () { applyFonts(); convert(); });
+
+      document.getElementById("convert-btn").addEventListener("click", function () {
+        convert();
+        showStatus("Converted.");
+      });
+
+      document.getElementById("swap-btn").addEventListener("click", function () {
+        var tmpText = sourceText.value;
+        var tmpEnc = sourceEncoding.value;
+        sourceText.value = targetText.value;
+        sourceEncoding.value = targetEncoding.value;
+        targetText.value = tmpText;
+        targetEncoding.value = tmpEnc;
+        applyFonts();
+        convert();
+        showStatus("Swapped.");
+      });
 
       document.getElementById("clear-text").addEventListener("click", function () {
-        unicode.value = "";
-        zawgyi.value = "";
+        sourceText.value = "";
+        targetText.value = "";
         showStatus("Cleared.");
-        unicode.focus();
+        sourceText.focus();
       });
 
-      document.getElementById("copy-zawgyi").addEventListener("click", function () {
-        copyText(zawgyi.value, "Zawgyi");
+      document.getElementById("copy-source").addEventListener("click", function () {
+        copyText(sourceText.value, "Source");
       });
 
-      document.getElementById("copy-unicode").addEventListener("click", function () {
-        copyText(unicode.value, "Unicode");
+      document.getElementById("copy-target").addEventListener("click", function () {
+        copyText(targetText.value, "Target");
       });
+
+      applyFonts();
+      convert();
     })();
   </script>
 </body>
