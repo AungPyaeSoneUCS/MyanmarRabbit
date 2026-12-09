@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rabbit — Myanmar Font Converter</title>
+  <title>Myanmar Font Converter</title>
   <meta name="description" content="Convert Myanmar text between Unicode, Zawgyi-One, WinInnwa, and Wwin_Burmese1.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="style.css">
   <script src="tlsMyanmarConverter.js"></script>
   <script src="tlsMyanmarConverterData.js"></script>
-  <script src="rabbit.js"></script>
+  <script src="converter.js"></script>
 </head>
 <body>
   <div class="page">
@@ -21,7 +21,7 @@
       <div class="container header-inner">
         <div class="brand">
           <span class="brand-mark" aria-hidden="true">&gt;_</span>
-          <span class="brand-name">Rabbit</span>
+          <span class="brand-name">Myanmar Converter</span>
         </div>
         <nav class="site-nav" aria-label="Primary">
           <a class="nav-link" href="https://github.com/AungPyaeSoneUCS/MyanmarRabbit" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -81,7 +81,7 @@
           </div>
           <div class="info-block">
             <p class="body-text">Convert between Unicode, Zawgyi-One, WinInnwa, and Wwin_Burmese1 (Yamin). Conversion runs locally in your browser.</p>
-            <p class="body-text muted">Source: <a class="inline-link" href="https://github.com/AungPyaeSoneUCS/MyanmarRabbit" target="_blank" rel="noopener noreferrer">github.com/AungPyaeSoneUCS/MyanmarRabbit</a></p>
+            <p class="body-text muted">Source: <a class="inline-link" href="https://github.com/AungPyaeSoneUCS/MyanmarRabbit" target="_blank" rel="noopener noreferrer">GitHub Repository</a></p>
           </div>
         </div>
       </section>
@@ -89,7 +89,7 @@
 
     <footer class="site-footer">
       <div class="container footer-inner">
-        <p class="footer-text">Rabbit Converter</p>
+        <p class="footer-text">Myanmar Converter</p>
         <p class="footer-text muted">Maintained by <a class="inline-link" href="https://github.com/AungPyaeSoneUCS" target="_blank" rel="noopener noreferrer">AungPyaeSoneUCS</a></p>
       </div>
     </footer>
@@ -136,12 +136,12 @@
         }
 
         try {
-          if (from === "Unicode" && to === "Zawgyi-One" && typeof Rabbit !== "undefined") {
-            targetText.value = Rabbit.uni2zg(text);
+          if (from === "Unicode" && to === "Zawgyi-One" && typeof MyanmarConverter !== "undefined") {
+            targetText.value = MyanmarConverter.uni2zg(text);
             return;
           }
-          if (from === "Zawgyi-One" && to === "Unicode" && typeof Rabbit !== "undefined") {
-            targetText.value = Rabbit.zg2uni(text);
+          if (from === "Zawgyi-One" && to === "Unicode" && typeof MyanmarConverter !== "undefined") {
+            targetText.value = MyanmarConverter.zg2uni(text);
             return;
           }
 
@@ -252,3 +252,4 @@
   </script>
 </body>
 </html>
+

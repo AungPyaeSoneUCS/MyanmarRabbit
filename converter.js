@@ -1,4 +1,4 @@
-var Rabbit = {
+var MyanmarConverter = {
   "zg2uni" : zg2uni,
   "uni2zg": uni2zg
 }
