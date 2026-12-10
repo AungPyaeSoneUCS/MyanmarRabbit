@@ -61,3 +61,7 @@ $RECYCLE.BIN/
 # Dependencies
 node_modules/
 source/node_modules/
+
+.next/
+out/
+
